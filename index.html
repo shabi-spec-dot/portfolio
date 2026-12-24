@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     PROJECT: Malik Shabab Sharif - Portfolio Website
+     FILE: index.html
+     DESCRIPTION: Single page portfolio with Navbar, Hero,
+                  Project Cards and Footer.
+                  Fully responsive with style.css
+     ============================================================ -->
+
+<html lang="en">
+  <!-- lang="en" tells Google and the browser that the page
+       language is English. This helps with SEO and screen readers. -->
+
+  <head>
+    <!-- HEAD = Information about the page. Not visible to the user. -->
+
+    <meta charset="UTF-8" />
+    <!-- UTF-8 allows emojis and special symbols like © ⭐ ❤️
+         Without this, emojis and symbols will break. -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- MOST IMPORTANT LINE FOR MOBILE:
+         width=device-width = Page width equals phone screen width
+         initial-scale=1.0 = Page opens at 100% zoom
+         Without this line, the website looks tiny on mobile
+         like a zoomed-out desktop site. -->
+
+    <meta name="description" content="Malik Shabab Sharif - Web Developer. I build modern, fast, responsive landing pages for businesses." />
+    <!-- This description appears below your website name
+         in Google search results. Very important for SEO. -->
+
+    <title>Malik Shabab Sharif | Web Developer</title>
+    <!-- Title shown on the browser tab and in Google search results -->
+
+    <link rel="stylesheet" href="style.css" />
+    <!-- Connects this HTML file with the style.css file.
+         The file name in href must match exactly. -->
+  </head>
+
+  <body>
+    <!-- BODY = Everything visible on the screen goes here. -->
+
+    <!-- ============================================================
+         1. NAVBAR START
+         Top menu bar. Logo on the left, Links on the right.
+         In CSS it is sticky, so it stays on top while scrolling.
+         ============================================================ -->
+    <nav class="navbar">
+      <!-- The nav tag is made specially for navigation menus.
+           Using nav instead of div is called semantic HTML
+           and it is the professional way. -->
+
+      <!-- Logo on the left side -->
+      <div class="logo">MSS<span>.</span></div>
+      <!-- span = Used to give only the dot a different color.
+           In CSS, .logo span has a pink color. -->
+
+      <!-- Links on the right side -->
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <!-- href="#" means: go to the top of this same page -->
+
+        <a href="#portfolio">Portfolio</a>
+        <!-- href="#portfolio" means: scroll to the element
+             that has id="portfolio" -->
+
+        <a href="#contact" class="nav-btn">Contact</a>
+        <!-- class="nav-btn" = Style this link like a button.
+             Other links are simple text, this one is a
+             gradient button. -->
+      </div>
+    </nav>
+    <!-- ===== NAVBAR END ===== -->
+
+    <!-- ============================================================
+         2. HERO SECTION START
+         First big section the user sees.
+         Your name, intro text and profile photo.
+         Desktop: Text on left, Photo on right
+         Mobile: Photo on top, Text below (CSS column-reverse)
+         ============================================================ -->
+    <section class="hero">
+      <!-- The section tag means one big part of the page.
+           It is more meaningful than div for Google. -->
+
+      <!-- Left side - Text content -->
+      <div class="hero-text">
+
+        <h1>Hi, I'm <span>Malik Shabab Sharif</span><br />Web Developer.</h1>
+        <!-- h1 = The biggest heading of the page.
+             There should be only ONE h1 on a page.
+             span = Used to color only the name in yellow.
+             br = Line break. "Web Developer" goes to the next line. -->
+
+        <p>I build modern, fast, responsive landing pages for businesses.</p>
+        <!-- p = Paragraph. Short intro line. -->
+
+        <button>Hire Me</button>
+        <!-- Main call-to-action button.
+             Later we will connect it to WhatsApp. -->
+      </div>
+
+      <!-- Right side - Profile photo -->
+      <div class="right">
+        <img src="profile.png" alt="Malik Shabab Sharif - Web Developer" />
+        <!-- src = Photo file name. The photo and index.html
+             must be in the same folder.
+             alt = Text shown if the photo fails to load.
+                   Google Images also searches photos by this
+                   alt text, so writing your name here is
+                   best for SEO. -->
+      </div>
+
+    </section>
+    <!-- ===== HERO SECTION END ===== -->
+
+    <!-- ============================================================
+         3. PORTFOLIO TITLE START
+         Heading with decorative lines on both sides.
+         Layout:  -----  MY PORTFOLIO  -----
+         Because of id="portfolio", the Portfolio link
+         in the navbar scrolls to this place.
+         ============================================================ -->
+    <div class="section-title" id="portfolio">
+
+      <span class="line"></span>
+      <!-- Left decorative line. It has no text inside.
+           CSS gives it width and height to make it a line. -->
+
+      <div>
+        <h2>MY PORTFOLIO</h2>
+        <!-- h2 = Second biggest heading after h1 -->
+
+        <p>My favourite work, made with love</p>
+        <!-- Subtitle below the heading -->
+      </div>
+
+      <span class="line"></span>
+      <!-- Right decorative line -->
+
+    </div>
+    <!-- ===== PORTFOLIO TITLE END ===== -->
+
+    <!-- ============================================================
+         4. PROJECT CARDS START
+         Total 4 project cards.
+         Desktop: 4 in one row
+         Tablet: 2 + 2 in two rows
+         Mobile: 1 by 1
+         CSS Grid does this automatically.
+         Every card has the same structure:
+         Image Banner -> Tag -> Title -> Description
+         -> Rating + Button
+         ============================================================ -->
+    <section class="cards">
+
+      <!-- ================= CARD 1 - Restaurant ================= -->
+      <div class="card">
+
+        <div class="card-image">🍔</div>
+        <!-- Top colorful banner with an emoji.
+             Pasting the emoji directly is the best way. -->
+
+        <span class="tag">Landing Page</span>
+        <!-- Small pill-shaped category label -->
+
+        <h3>Restaurant Website</h3>
+        <!-- h3 = Card title. Writing the real project name
+             impresses the client more than "My Project 1". -->
+
+        <p>A restaurant website with menu, location and online order button.</p>
+        <!-- Short description of what this project includes -->
+
+        <div class="card-bottom">
+          <!-- Bottom row: Rating on left, Button on right -->
+          <span>⭐ 5.0</span>
+          <button>View Project →</button>
+          <!-- The arrow symbol gives the button a professional look -->
+        </div>
+
+      </div>
+      <!-- ================= CARD 1 END ================= -->
+
+      <!-- ================= CARD 2 - Gym ================= -->
+      <div class="card">
+
+        <div class="card-image">🏋️</div>
+        <!-- In CSS, nth-child(2) gives this card
+             an orange to red gradient. -->
+
+        <span class="tag">Landing Page</span>
+
+        <h3>Gym Website</h3>
+
+        <p>A gym landing page with trainers, pricing plans and join now button.</p>
+
+        <div class="card-bottom">
+          <span>⭐ 5.0</span>
+          <button>View Project →</button>
+        </div>
+
+      </div>
+      <!-- ================= CARD 2 END ================= -->
+
+      <!-- ================= CARD 3 - Portfolio ================= -->
+      <div class="card">
+
+        <div class="card-image">💼</div>
+        <!-- nth-child(3) = Green to Cyan gradient -->
+
+        <span class="tag">Portfolio Website</span>
+
+        <h3>Portfolio Website</h3>
+
+        <p>A personal portfolio website to showcase skills, projects and contact.</p>
+
+        <div class="card-bottom">
+          <span>⭐ 5.0</span>
+          <button>View Project →</button>
+        </div>
+
+      </div>
+      <!-- ================= CARD 3 END ================= -->
+
+      <!-- ================= CARD 4 - Shop ================= -->
+      <div class="card">
+
+        <div class="card-image">🛍️</div>
+        <!-- nth-child(4) = Pink to Purple gradient -->
+
+        <span class="tag">Business Website</span>
+
+        <h3>E-Commerce Shop</h3>
+
+        <p>A shop website with products, prices, cart and WhatsApp order button.</p>
+
+        <div class="card-bottom">
+          <span>⭐ 5.0</span>
+          <button>View Project →</button>
+        </div>
+
+      </div>
+      <!-- ================= CARD 4 END ================= -->
+
+    </section>
+    <!-- ===== PROJECT CARDS END ===== -->
+
+    <!-- ============================================================
+         5. FOOTER START
+         Bottom section with 3 columns:
+         Column 1: About
+         Column 2: Quick Links
+         Column 3: Contact
+         On mobile, the 3 columns stack one below another.
+         id="contact" is on the footer so the Contact button
+         in the navbar scrolls directly here.
+         ============================================================ -->
+    <footer id="contact">
+      <!-- The footer tag is made specially for the
+           bottom part of the page. -->
+
+      <div class="footer-content">
+
+        <!-- ---------- Column 1 - About ---------- -->
+        <div>
+          <h3>MSS<span>.</span></h3>
+          <!-- Footer logo. The dot has a blue color in CSS. -->
+
+          <p>I build modern, fast websites for businesses.</p>
+        </div>
+
+        <!-- ---------- Column 2 - Quick Links ---------- -->
+        <div>
+          <h4>Quick Links</h4>
+          <!-- h4 = Small heading, used for footer columns -->
+
+          <a href="#">Home</a><br />
+          <!-- br = Every link goes to the next line -->
+          <a href="#portfolio">Portfolio</a><br />
+          <a href="#contact">Contact</a>
+          <!-- These links work the same as navbar links -->
+        </div>
+
+        <!-- ---------- Column 3 - Contact Info ---------- -->
+        <div>
+          <h4>Contact</h4>
+
+          <p>📧 <a href="mailto:malikshababsharif@email.com">malikshababsharif@email.com</a></p>
+          <!-- mailto: = Clicking opens the email app -->
+
+          <p>📱 <a href="https://wa.me/923556336573" target="_blank">+92 355 6336573</a></p>
+          <!-- wa.me link = Clicking opens WhatsApp chat directly.
+               Write the number without + and without spaces,
+               only like this: 923556336573
+               target="_blank" = Link opens in a new tab,
+               so your website does not close. -->
+        </div>
+
+      </div>
+
+      <!-- Bottom copyright bar -->
+      <div class="footer-bottom">
+        © 2026 Malik Shabab Sharif | Made with HTML &amp; CSS ❤️
+        <!-- &amp; is the correct HTML way to write the & symbol -->
+      </div>
+
+    </footer>
+    <!-- ===== FOOTER END ===== -->
+
+  </body>
+</html>
+<!-- ============================================================
+     END OF FILE
+     ============================================================ -->

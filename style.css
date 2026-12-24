@@ -1,0 +1,489 @@
+/* ============================================================
+   PROJECT: Malik Shabab Sharif - Portfolio Website
+   FILE: style.css
+   DESCRIPTION: Fully responsive design for all devices
+                Mobile (320px) -> Tablet (768px) -> Desktop (1440px+)
+   ============================================================ */
+
+/* ============================================================
+   1. GLOBAL RESET
+   Browsers add default margin/padding. We remove it so our
+   design looks same in Chrome, Firefox, Safari etc.
+   ============================================================ */
+* {
+  margin: 0;              /* Remove default outer space from all elements */
+  padding: 0;             /* Remove default inner space from all elements */
+  box-sizing: border-box; /* MOST IMPORTANT: Padding + Border will be
+                             included inside width. Without this,
+                             mobile par side scroll aa jata hai */
+}
+
+html {
+  scroll-behavior: smooth; /* When user clicks Portfolio / Contact link,
+                              page will scroll smoothly, not jump */
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif; /* Clean font for whole website */
+  background: #f8f9fa;    /* Very light grey page background */
+  color: #222;            /* Dark grey text, pure black se soft lagta hai */
+  overflow-x: hidden;     /* Prevents horizontal scrolling on mobile */
+}
+
+img {
+  max-width: 100%;        /* Image will never be wider than its container */
+  height: auto;           /* Height adjusts automatically, image stretch nahi hogi */
+  display: block;         /* Removes small extra gap below images */
+}
+
+/* ============================================================
+   2. NAVBAR
+   Top menu bar with Logo on left and Links on right.
+   It stays fixed on top while scrolling (sticky).
+   ============================================================ */
+.navbar {
+  display: flex;                    /* Puts logo and links in one row */
+  justify-content: space-between;   /* Logo left, Links right, space in middle */
+  align-items: center;              /* Vertically centers logo and links */
+  flex-wrap: wrap;                  /* If screen is small, links move to next line */
+  gap: 15px;                        /* Space between logo and links */
+  padding: 18px 5%;                 /* Top/Bottom 18px, Left/Right 5% of screen width
+                                       % use karne se har device pe balanced lagta hai */
+  background: #12041f;              /* Dark purple-black, matches hero gradient */
+  color: white;
+  box-shadow: 0 4px 20px rgba(109, 40, 217, 0.3); /* Soft purple shadow below navbar */
+  position: sticky;                 /* Navbar sticks to top when user scrolls down */
+  top: 0;                           /* Stick exactly at top of screen */
+  z-index: 100;                     /* Navbar will stay above all other sections */
+}
+
+/* Logo text: MSS. */
+.navbar .logo {
+  font-size: 24px;
+  font-weight: 900;       /* Extra bold logo */
+  letter-spacing: 1px;    /* Small space between letters for premium look */
+}
+
+/* Pink dot after MSS */
+.navbar .logo span {
+  color: #ec4899;         /* Neon pink accent color */
+}
+
+/* Container of all nav links */
+.navbar .nav-links {
+  display: flex;          /* Links in one horizontal row */
+  gap: 30px;              /* Space between each link */
+  align-items: center;    /* Vertically center links and button */
+  flex-wrap: wrap;        /* Links wrap on very small screens */
+}
+
+/* Single nav link */
+.navbar .nav-links a {
+  color: #cbd5e1;         /* Light grey, white se soft hai */
+  text-decoration: none;  /* Removes default underline */
+  font-size: 15px;
+  font-weight: 500;       /* Medium bold */
+  transition: 0.3s;       /* Color change will be smooth, not sudden */
+}
+
+/* When mouse is over a nav link */
+.navbar .nav-links a:hover {
+  color: #38bdf8;         /* Changes to sky blue on hover */
+}
+
+/* Special Contact button in navbar */
+.navbar .nav-btn {
+  background: linear-gradient(90deg, #ec4899, #8b5cf6); /* Pink to Purple gradient */
+  color: white !important; /* !important forces white color, overrides link color */
+  padding: 9px 20px;       /* Inner space: Top/Bottom 9px, Left/Right 20px */
+  border-radius: 25px;     /* Fully rounded pill shape button */
+  font-weight: bold;
+}
+
+/* ============================================================
+   3. HERO SECTION
+   First big section user sees. Name + intro on left,
+   profile photo on right, with neon gradient background.
+   ============================================================ */
+.hero {
+  /* Neon Spectrum Gradient: Pink -> Purple -> Blue */
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%);
+  color: white;
+  padding: 70px 5%;               /* Large space inside hero section */
+  display: flex;                  /* Text left, Photo right in one row */
+  align-items: center;            /* Vertically center text and photo */
+  justify-content: space-between; /* Maximum space between text and photo */
+  gap: 40px;                      /* Minimum gap so they never touch each other */
+  flex-wrap: wrap;                /* On mobile, photo moves below text automatically */
+}
+
+/* Left side text container */
+.hero-text {
+  flex: 1 1 320px; /* Grow:1, Shrink:1, Base width:320px
+                      Matlab: jagah hai to barho, mobile pe full width le lo */
+}
+
+/* Main heading: Hi, I'm Malik Shabab Sharif */
+.hero-text h1 {
+  /* clamp(MIN, PREFERRED, MAX)
+     Mobile pe 32px se chota nahi, Desktop pe 48px se bara nahi,
+     beech mein screen ke hisaab se khud adjust hoga */
+  font-size: clamp(32px, 6vw, 48px);
+  margin-bottom: 15px;
+  line-height: 1.15;      /* Lines close together for big heading */
+}
+
+/* Your name inside heading, highlighted in yellow */
+.hero-text h1 span {
+  color: #fde047;         /* Bright yellow pops on purple background */
+}
+
+/* Small intro paragraph below heading */
+.hero-text p {
+  font-size: clamp(16px, 2.5vw, 18px); /* Responsive font size */
+  color: #e2e8f0;         /* Very light grey, easy to read on gradient */
+  margin-bottom: 20px;
+  line-height: 1.6;       /* Extra space between lines for readability */
+  max-width: 500px;       /* Paragraph too wide nahi hoga desktop pe */
+}
+
+/* Hire Me button */
+.hero-text button {
+  background: white;
+  color: #8b5cf6;         /* Purple text on white button */
+  font-weight: bold;
+  border: none;           /* Removes default button border */
+  padding: 14px 32px;
+  border-radius: 30px;    /* Pill shape */
+  cursor: pointer;        /* Hand cursor on hover, user ko pata chale clickable hai */
+  margin-top: 10px;
+  font-size: 16px;
+  transition: 0.3s;       /* Smooth hover animation */
+}
+
+/* Hire Me button hover effect */
+.hero-text button:hover {
+  background-color: #0f172a; /* Dark navy on hover */
+  color: white;
+  transform: translateY(-2px); /* Button slightly lifts up */
+}
+
+/* Right side photo container */
+.right {
+  flex: 1 1 280px;        /* Photo container responsive width */
+  display: flex;
+  justify-content: center; /* Centers photo inside its container */
+}
+
+/* Profile photo */
+.right img {
+  border-radius: 20px;    /* Rounded corners */
+  width: 100%;            /* Full width of container on mobile */
+  max-width: 340px;       /* But desktop pe 340px se bari nahi hogi */
+  object-fit: cover;      /* Photo crop hogi, stretch nahi hogi */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); /* Deep shadow for premium look */
+}
+
+/* ============================================================
+   4. SECTION TITLE
+   "MY PORTFOLIO" heading with lines on both sides.
+   Layout:  -----  MY PORTFOLIO  -----
+   ============================================================ */
+.section-title {
+  display: flex;            /* Line - Text - Line in one row */
+  align-items: center;      /* Vertically center lines with text */
+  justify-content: center;  /* Horizontally center whole title */
+  gap: 20px;                /* Space between line and text */
+  text-align: center;
+  padding: 60px 5% 10px;    /* Top 60px, Sides 5%, Bottom 10px */
+}
+
+/* Decorative line on left and right */
+.section-title .line {
+  width: 80px;              /* Length of line */
+  height: 3px;              /* Thickness of line */
+  /* Left line: transparent se blue tak fade hota hai */
+  background: linear-gradient(90deg, transparent, #38bdf8);
+  border-radius: 10px;
+  flex-shrink: 0;           /* Line shrink nahi hogi choti screen pe */
+}
+
+/* Right line has opposite gradient direction */
+.section-title .line:last-child {
+  background: linear-gradient(90deg, #38bdf8, transparent);
+}
+
+.section-title h2 {
+  font-size: clamp(24px, 5vw, 32px); /* Responsive heading size */
+  letter-spacing: 3px;      /* Wide letters = premium / luxury look */
+  color: #0f172a;           /* Dark navy */
+}
+
+.section-title p {
+  margin-top: 5px;
+  color: #64748b;           /* Medium grey subtitle */
+  font-size: 15px;
+}
+
+/* ============================================================
+   5. PROJECT CARDS
+   4 project boxes. Using CSS Grid instead of Flex because
+   Grid automatically decides columns:
+   Desktop = 4 cards, Tablet = 2 cards, Mobile = 1 card
+   ============================================================ */
+.cards {
+  display: grid;
+  /* auto-fit = jitni jagah hai utne columns banao
+     minmax(240px, 1fr) = card kam se kam 240px, zyada se zyada equal share */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;                /* Space between cards */
+  padding: 30px 5% 50px;
+  max-width: 1300px;        /* Very large screens pe cards too wide nahi honge */
+  margin: 0 auto;           /* Centers the cards container */
+}
+
+/* Single project card */
+.card {
+  background: white;
+  border-radius: 16px;      /* Rounded corners */
+  overflow: hidden;         /* Top banner corners ko card ke andar rakhta hai */
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08); /* Soft light shadow */
+  border: 1px solid #eee;   /* Very light border */
+  text-align: center;
+  padding-bottom: 20px;
+  transition: 0.3s;         /* Smooth lift animation on hover */
+  display: flex;
+  flex-direction: column;   /* Card ke andar sab cheezen upar se neeche */
+}
+
+/* Card lifts up when mouse hovers */
+.card:hover {
+  transform: translateY(-10px); /* Moves card 10px up */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15); /* Bigger shadow = floating effect */
+}
+
+/* Colorful top banner inside card with emoji */
+.card-image {
+  width: 100%;
+  height: 130px;
+  display: flex;
+  align-items: center;      /* Emoji vertically center */
+  justify-content: center;  /* Emoji horizontally center */
+  font-size: 55px;          /* Emoji size */
+  background: linear-gradient(135deg, #38bdf8, #818cf8); /* Card 1: Blue */
+}
+
+/* Different gradient color for each card */
+/* nth-child(2) means: second card */
+.card:nth-child(2) .card-image {
+  background: linear-gradient(135deg, #f59e0b, #ef4444); /* Card 2: Orange to Red */
+}
+.card:nth-child(3) .card-image {
+  background: linear-gradient(135deg, #10b981, #06b6d4); /* Card 3: Green to Cyan */
+}
+.card:nth-child(4) .card-image {
+  background: linear-gradient(135deg, #ec4899, #8b5cf6); /* Card 4: Pink to Purple */
+}
+
+/* Small pill tag like "Landing Page" */
+.tag {
+  display: inline-block;    /* Tag sirf apne text jitna wide hoga */
+  background: #e0f2fe;      /* Light blue background */
+  color: #0284c7;           /* Dark blue text */
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 12px;
+  border-radius: 20px;      /* Pill shape */
+  margin: 15px auto 0;      /* Top 15px, left/right auto = center */
+}
+
+.card h3 {
+  margin: 12px 0 5px;
+  font-size: 20px;
+}
+
+.card p {
+  margin: 0 20px 15px;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+  flex: 1; /* Ye trick hai: paragraph extra jagah le lega,
+              is se saare cards ke buttons ek hi line mein align rahen ge,
+              chahe kisi card ka text chota ho ya bara */
+}
+
+/* Bottom row of card: Rating left, Button right */
+.card-bottom {
+  display: flex;
+  justify-content: space-between; /* Star left corner, Button right corner */
+  align-items: center;
+  padding: 15px 20px 0;
+  margin-top: 10px;
+  border-top: 1px solid #eee; /* Thin separator line above bottom row */
+}
+
+.card-bottom button {
+  background: #0f172a;      /* Dark navy button */
+  color: white;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.card-bottom button:hover {
+  background: #8b5cf6;      /* Purple on hover, matches theme */
+}
+
+/* ============================================================
+   6. FOOTER
+   Bottom section with 3 columns:
+   About | Quick Links | Contact
+   Mobile pe ye 3 columns ek ke neeche ek aa jayen ge.
+   ============================================================ */
+footer {
+  background: #12041f;      /* Same as navbar, design symmetric lagta hai */
+  color: white;
+  margin-top: 40px;
+}
+
+.footer-content {
+  display: grid;
+  /* Same auto-fit trick: jagah hai to 3 columns, nahi to 1 column */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 35px;
+  padding: 50px 5%;
+  max-width: 1100px;
+  margin: 0 auto;           /* Center footer content */
+}
+
+.footer-content h3 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+/* Blue dot in footer logo, navbar se different color for variety */
+.footer-content h3 span {
+  color: #38bdf8;
+}
+
+/* Footer column headings: Quick Links, Contact */
+.footer-content h4 {
+  margin-bottom: 12px;
+  color: #ec4899;           /* Pink headings stand out on dark background */
+}
+
+.footer-content p,
+.footer-content a {
+  color: #cbd5e1;
+  font-size: 14px;
+  text-decoration: none;
+  line-height: 1.9;         /* Zyada line gap = links easily clickable on mobile */
+  word-break: break-word;   /* Long email address mobile pe toot ke next line pe jaye ga,
+                               screen se bahar nahi jaye ga */
+}
+
+/* Copyright bar at very bottom */
+.footer-bottom {
+  text-align: center;
+  padding: 18px 5%;
+  border-top: 1px solid rgba(255, 255, 255, 0.15); /* Faint white line */
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* ============================================================
+   7. TABLET RESPONSIVE
+   Ye rules sirf tab apply honge jab screen 768px ya us se
+   choti hogi. 768px = iPad / large phone size.
+   ============================================================ */
+@media (max-width: 768px) {
+
+  .hero {
+    flex-direction: column-reverse; /* Photo upar, Text neeche
+                                       Client pehle tumhara face dekhe ga */
+    text-align: center;             /* Mobile pe center text zyada acha lagta hai */
+    padding: 50px 5%;
+  }
+
+  .hero-text p {
+    margin-left: auto;   /* Paragraph ko center karne ke liye */
+    margin-right: auto;
+  }
+
+  .right img {
+    max-width: 280px;    /* Tablet pe photo thodi choti */
+  }
+
+  .section-title .line {
+    width: 40px;         /* Title wali lines choti kar di */
+  }
+}
+
+/* ============================================================
+   8. MOBILE RESPONSIVE
+   Ye rules sirf 480px ya us se choti screen pe apply honge.
+   480px = sab normal phones (iPhone, 【entity-Samsung¦canonical_name=Samsung】, Infinix etc.)
+   ============================================================ */
+@media (max-width: 480px) {
+
+  /* Navbar vertical ho jaye ga: Logo upar, Links neeche */
+  .navbar {
+    flex-direction: column;
+    justify-content: center;
+    padding: 15px 5%;
+  }
+
+  .navbar .nav-links {
+    gap: 18px;                 /* Links ke darmiyan kam space */
+    justify-content: center;   /* Links center mein */
+  }
+
+  .navbar .nav-links a {
+    font-size: 14px;           /* Thoda chota font taake ek line mein fit ho */
+  }
+
+  .navbar .nav-btn {
+    padding: 7px 16px;         /* Chota Contact button */
+  }
+
+  .hero {
+    padding: 40px 20px;        /* Mobile pe side padding fixed 20px */
+    gap: 30px;
+  }
+
+  /* Hire Me button mobile pe full width, thumb se easily tap hoga */
+  .hero-text button {
+    width: 100%;
+    max-width: 280px;          /* Lekin 280px se zyada wide nahi */
+  }
+
+  .right img {
+    max-width: 240px;          /* Mobile pe photo aur choti */
+  }
+
+  .cards {
+    padding: 25px 20px 40px;
+  }
+
+  .section-title {
+    padding-top: 40px;
+  }
+
+  /* Bohat choti screen pe title ki side lines hide kar di,
+     warna "MY PORTFOLIO" text squeeze ho jata tha */
+  .section-title .line {
+    display: none;
+  }
+
+  /* Footer text center, mobile pe left align ajeeb lagta hai */
+  .footer-content {
+    text-align: center;
+  }
+}
+
+/* ============================================================
+   END OF FILE
+   ============================================================ */
